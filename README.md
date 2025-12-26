@@ -30,5 +30,5 @@ Non-base layers automatically override the RGB colour to act as a clear visual l
 
 This has been produced following the steps:
 1. Copy the source code for the `vial` layout for the sofle choc pro keyboard from the keebart official repo: https://github.com/Keebart/vial-qmk-keebart/tree/b347f6bfb8b7f1f570bfe1a115b72cc77292e56f/keyboards/keebart/sofle_choc_pro
-2. Modify `rules.mk` to enable [RGB MATRIX](https://docs.qmk.fm/features/rgb_matrix]
+2. Modify `rules.mk` to enable [RGB MATRIX](https://docs.qmk.fm/features/rgb_matrix)
 3. Implement [`rgb_matrix_indicators_user`](https://docs.qmk.fm/features/rgb_matrix#indicators) in `config.h` to set LED colour based off currently selected layer
