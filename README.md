@@ -24,7 +24,7 @@ Non-base layers automatically override the RGB colour to act as a clear visual l
     * 7: cyan
     * 8: orange
     * 9: purple
-    * >9: white
+    * \>9: white
 
 ## Provenance
 
