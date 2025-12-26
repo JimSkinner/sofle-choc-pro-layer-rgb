@@ -1,6 +1,7 @@
 // Copyright 2023 QMK
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include "quantum.h"
 #include QMK_KEYBOARD_H
 
 enum layers {
@@ -84,3 +85,31 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [RAISE] = { ENCODER_CCW_CW(_______, _______), ENCODER_CCW_CW(_______, _______) }
 };
 #endif
+
+
+bool rgb_matrix_indicators_user(void) {
+    uint8_t layer = get_highest_layer(layer_state | default_layer_state);
+
+    if (layer >=0) {
+        uint8_t v = rgb_matrix_get_val();  // Color brightness matches layer 0 set by vial
+        HSV hsv;
+
+        switch (layer) {
+            case 1: hsv = (HSV){170, 255, v }; break;  // blue
+            case 2: hsv = (HSV){  0, 255, v }; break;  // red
+            case 3: hsv = (HSV){ 43, 255, v }; break;  // yellow
+            case 4: hsv = (HSV){ 64, 255, v }; break;  // chartreuse
+            case 5: hsv = (HSV){ 85, 255, v }; break;  // green
+            case 6: hsv = (HSV){106, 255, v }; break;  // spring green
+            case 7: hsv = (HSV){128, 255, v }; break;  // cyan
+            case 8: hsv = (HSV){ 21, 255, v }; break;  // orange
+            case 9: hsv = (HSV){213, 255, v }; break;  // purple
+            default: hsv = (HSV){ 0,   0, v }; break;  // white fallback
+        }
+
+        RGB rgb = hsv_to_rgb(hsv);
+        rgb_matrix_set_color_all(rgb.r, rgb.g, rgb.b);
+    }
+
+    return true;
+}
